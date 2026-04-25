@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: To Catch a King | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option, .yn-radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+            margin-bottom: 8px;
+        }
+        .mc-option label, .yn-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px 14px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+        }
+        .mc-option input, .yn-radio-group input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .question-block {
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            color: #1e3a45;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .summary-paragraph {
+            font-size: 0.75rem;
+            line-height: 1.7;
+            margin: 16px 0;
+            background: #fffef7;
+            padding: 12px 16px;
+            border-radius: 20px;
+            border: 1px solid #e9e5d8;
+        }
+        .blank-with-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f5f7fb;
+            border-radius: 40px;
+            padding: 2px 10px 2px 6px;
+            margin: 0 4px;
+            border: 1px solid #dce3ec;
+        }
+        .blank-number {
+            font-weight: 800;
+            background: #e0e7ef;
+            border-radius: 30px;
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            color: #1e4a5f;
+        }
+        .blank-select {
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.7rem;
+            padding: 4px 2px;
+            cursor: pointer;
+            color: #2c6e5c;
+        }
+        .blank-select:focus {
+            outline: none;
+        }
+        .options-panel {
+            background: #f3f6fc;
+            border-radius: 24px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #e2edf2;
+        }
+        .option-badge {
+            background: white;
+            border-radius: 32px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid #cbdbe0;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 6px 10px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-section">
+        <div>
+            <h1>📖 To catch a king</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Cambridge 17 Test 1 Passage 3</span>
+            </div>
+            <p style="font-style:italic; font-size:0.7rem;">Anna Keay reviews Charles Spencer's book about the hunt for King Charles II during the English Civil War of the seventeenth century.</p>
+        </div>
+        <p>Charles Spencer's latest book, <em>To Catch a King</em>, tells us the story of the hunt for King Charles II in the six weeks after his resounding defeat at the Battle of Worcester in September 1651. And what a story it is. After his father was executed by the Parliamentarians in 1649, the young Charles II sacrificed one of the very principles his father had died for and did a deal with the Scots, thereby accepting Presbyterianism* as the national religion in return for being crowned King of Scots. His arrival in Edinburgh prompted the English Parliamentary army to invade Scotland in a pre-emptive strike. This was followed by a Scottish invasion of England. The two sides finally faced one another at Worcester in the west of England in 1651. After being comprehensively defeated on the meadows outside the city by the Parliamentarian army, the 21-year-old king found himself the subject of a national manhunt, with a huge sum offered for his capture. Over the following six weeks he managed, through a series of heart-poundingly close escapes, to evade the Parliamentarians before seeking refuge in France. For the next nine years, the penniless and defeated Charles wandered around Europe with only a small group of loyal supporters.</p>
+        <p>Years later, after his restoration as king, the 50-year-old Charles II requested a meeting with the writer and diarist Samuel Pepys. His intention when asking Pepys to commit his story to paper was to ensure that this most extraordinary episode was never forgotten. Over two three-hour sittings, the king related to him in great detail his personal recollections of the six weeks he spent as a fugitive. As the king and secretary settled down (a scene that is surely a gift for a future scriptwriter), Charles commenced his story: 'After the battle was so absolutely lost as to be beyond hope of recovery, I began to think of the best way of saving myself.'</p>
+        <p>One of the joys of Spencer's book, a result not least of its use of Charles II's own narrative as well as those of his supporters, is just how close the reader gets to the action. The day-by-day retelling of the fugitive's doings provides delicious details: the cutting of the king's long hair with agricultural shears, the use of walnut leaves to dye his pale skin, and the day Charles spent lying on a branch of the great oak tree in Boscobel Wood as the Parliamentary soldiers scoured the forest floor below. Spencer draws out both the humour – such as the preposterous refusal of Charles's friend Henry Wilmot to adopt disguise on the grounds that it was beneath his dignity – and the emotional tension when the secret of the king's presence was cautiously revealed to his supporters.</p>
+        <p>Charles's adventures after losing the Battle of Worcester hide the uncomfortable truth that whilst almost everyone in England had been appalled by the execution of his father, they had not welcomed the arrival of his son with the Scots army, but had instead firmly bolted their doors. This was partly because he rode at the head of what looked like a foreign invasion force and partly because, after almost a decade of civil war, people were desperate to avoid it beginning again. This makes it all the more interesting that Charles II himself loved the story so much even after. As well as retelling it to anyone who would listen, causing eye-rolling among courtiers, he set in train a series of initiatives to memorialise it. There was to be a new order of chivalry, the Knights of the Royal Oak. A series of enormous oil paintings depicting the episode were produced, including a two-metre-wide canvas of Boscobel Wood and a set of six similarly enormous paintings of the king on the run. In 1660, Charles II commissioned the artist John Michael Wright to paint a flying squadron of cherubs carrying an oak tree to the heavens on the ceiling of his bedchamber. It is hard to imagine many other kings marking the lowest point in their life so enthusiastically, or indeed pulling off such an escape in the first place.</p>
+        <p>Charles Spencer is the perfect person to pass the story on to a new generation. His pacey, readable prose steers deftly clear of modern idioms and elegantly brings to life the details of the great tale. He has even-handed sympathy for both the fugitive king and the fierce republican regime that hunted him, and he succeeds in his desire to explore far more of the background of the story than previous books on the subject have done. Indeed, the opening third of the book is about how Charles II found himself at Worcester in the first place, which for some will be reason alone to read <em>To Catch a King</em>.</p>
+        <p>The tantalising question left, in the end, is that of what it all meant. Would Charles II have been a different king had these six weeks never happened? The days and nights spent in hiding must have affected him in some way. Did the need to assume disguises, to survive on wit and charm alone, to use trickery and subterfuge to escape from tight corners help form him? This is the one area where the book doesn't quite hit the mark. Instead its depiction of Charles II in his final years as an ineffective, pleasure-loving monarch doesn't do justice to the man (neither is it accurate), or to the complexity of his character. But this one niggle aside, <em>To Catch a King</em> is an excellent read, and those who come to it knowing little of the famous tale will find they have a treat in store.</p>
+        <div style="font-size:0.65rem; color:#6c7a86; margin-top:12px;"><sup>*</sup> Presbyterianism: a form of Protestant church government</div>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+
+        <!-- QUESTIONS 27–31 : CLEAN DROPDOWNS WITH QUESTION NUMBERS -->
+        <div class="quiz-card">
+            <div class="section-title">📝 Questions 27–31</div>
+            <div class="instruction-text">
+                Complete the summary below.<br>
+                Choose the correct letter <strong>A–J</strong> for each blank.<br>
+                Write your answers in boxes <strong>27–31</strong> on your answer sheet.
+            </div>
+
+            <!-- Options panel -->
+            <div class="options-panel">
+                <span class="option-badge"><strong>A</strong> military innovation</span>
+                <span class="option-badge"><strong>B</strong> large reward</span>
+                <span class="option-badge"><strong>C</strong> widespread conspiracy</span>
+                <span class="option-badge"><strong>D</strong> relative safety</span>
+                <span class="option-badge"><strong>E</strong> new government</span>
+                <span class="option-badge"><strong>F</strong> decisive victory</span>
+                <span class="option-badge"><strong>G</strong> political debate</span>
+                <span class="option-badge"><strong>H</strong> strategic alliance</span>
+                <span class="option-badge"><strong>I</strong> popular solution</span>
+                <span class="option-badge"><strong>J</strong> religious conviction</span>
+            </div>
+
+            <!-- Summary paragraph with numbered blanks -->
+            <div class="summary-paragraph">
+                <strong>The story behind the hunt for Charles II</strong><br><br>
+                Charles II's father was executed by the Parliamentarian forces in 1649. Charles II then formed a 
+                <span class="blank-with-number"><span class="blank-number">27</span> 
+                <select id="select27" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                with the Scots, and in order to become King of Scots, he abandoned an important 
+                <span class="blank-with-number"><span class="blank-number">28</span> 
+                <select id="select28" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                that was held by his father and had contributed to his father's death. The opposing sides then met outside Worcester in 1651. The battle led to a 
+                <span class="blank-with-number"><span class="blank-number">29</span> 
+                <select id="select29" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                for the Parliamentarians and Charles had to flee for his life. A 
+                <span class="blank-with-number"><span class="blank-number">30</span> 
+                <select id="select30" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                was offered for Charles's capture, but after six weeks spent in hiding, he eventually managed to reach the 
+                <span class="blank-with-number"><span class="blank-number">31</span> 
+                <select id="select31" class="blank-select">
+                    <option value="">--</option>
+                    <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                    <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                    <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                </select>
+                </span> 
+                of continental Europe.
+            </div>
+            <div id="exp-summary" class="explanation-box"></div>
+        </div>
+
+        <!-- QUESTIONS 32–35 YES/NO/NOT GIVEN -->
+        <div class="quiz-card">
+            <div class="section-title">🔍 Questions 32–35</div>
+            <div class="instruction-text">
+                In boxes <strong>32–35</strong> on your answer sheet, write<br>
+                <strong>YES</strong> – if the statement agrees with the views of the writer<br>
+                <strong>NO</strong> – if the statement contradicts the views of the writer<br>
+                <strong>NOT GIVEN</strong> – if it is impossible to say what the writer thinks about this
+            </div>
+            <div class="question-block">
+                <div class="question-text"><strong>32.</strong> Charles chose Pepys for the task because he considered him to be trustworthy.</div>
+                <div class="yn-radio-group"><label><input type="radio" name="q32" value="YES"> Yes</label><label><input type="radio" name="q32" value="NO"> No</label><label><input type="radio" name="q32" value="NOT GIVEN"> Not Given</label></div>
+                <div id="exp-32" class="explanation-box"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><strong>33.</strong> Charles's personal recollection of the escape lacked sufficient detail.</div>
+                <div class="yn-radio-group"><label><input type="radio" name="q33" value="YES"> Yes</label><label><input type="radio" name="q33" value="NO"> No</label><label><input type="radio" name="q33" value="NOT GIVEN"> Not Given</label></div>
+                <div id="exp-33" class="explanation-box"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><strong>34.</strong> Charles indicated to Pepys that he had planned his escape before the battle.</div>
+                <div class="yn-radio-group"><label><input type="radio" name="q34" value="YES"> Yes</label><label><input type="radio" name="q34" value="NO"> No</label><label><input type="radio" name="q34" value="NOT GIVEN"> Not Given</label></div>
+                <div id="exp-34" class="explanation-box"></div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><strong>35.</strong> The inclusion of Charles's account is a positive aspect of the book.</div>
+                <div class="yn-radio-group"><label><input type="radio" name="q35" value="YES"> Yes</label><label><input type="radio" name="q35" value="NO"> No</label><label><input type="radio" name="q35" value="NOT GIVEN"> Not Given</label></div>
+                <div id="exp-35" class="explanation-box"></div>
+            </div>
+        </div>
+
+        <!-- QUESTIONS 36–40 Multiple Choice -->
+        <div class="quiz-card">
+            <div class="section-title">📌 Questions 36–40</div>
+            <div class="instruction-text">Choose the correct letter, <strong>A, B, C or D</strong>.</div>
+            <div class="question-block"><div class="question-text"><strong>36.</strong> What is the reviewer's main purpose in the first paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q36" value="A"> A. to describe what happened during the Battle of Worcester</label><label><input type="radio" name="q36" value="B"> B. to give an account of the circumstances leading to Charles II's escape</label><label><input type="radio" name="q36" value="C"> C. to provide details of the Parliamentarians' political views</label><label><input type="radio" name="q36" value="D"> D. to compare Charles II's beliefs with those of his father</label></div><div id="exp-36" class="explanation-box"></div></div>
+            <div class="question-block"><div class="question-text"><strong>37.</strong> Why does the reviewer include examples of the fugitives' behaviour in the third paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q37" value="A"> A. to explain how close Charles II came to losing his life</label><label><input type="radio" name="q37" value="B"> B. to suggest that Charles II's supporters were badly prepared</label><label><input type="radio" name="q37" value="C"> C. to illustrate how the events of the six weeks are brought to life</label><label><input type="radio" name="q37" value="D"> D. to argue that certain aspects are not as well known as they should be</label></div><div id="exp-37" class="explanation-box"></div></div>
+            <div class="question-block"><div class="question-text"><strong>38.</strong> What point does the reviewer make about Charles II in the fourth paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q38" value="A"> A. He chose to celebrate what was essentially a defeat.</label><label><input type="radio" name="q38" value="B"> B. He misunderstood the motives of his opponents.</label><label><input type="radio" name="q38" value="C"> C. He aimed to restore people's faith in the monarchy.</label><label><input type="radio" name="q38" value="D"> D. He was driven by a desire to be popular.</label></div><div id="exp-38" class="explanation-box"></div></div>
+            <div class="question-block"><div class="question-text"><strong>39.</strong> What does the reviewer say about Charles Spencer in the fifth paragraph?</div>
+            <div class="mc-option"><label><input type="radio" name="q39" value="A"> A. His decision to write the book comes as a surprise.</label><label><input type="radio" name="q39" value="B"> B. He takes an unbiased approach to the subject matter.</label><label><input type="radio" name="q39" value="C"> C. His descriptions of events would be better if they included more detail.</label><label><input type="radio" name="q39" value="D"> D. He chooses language that is suitable for a twenty-first-century audience.</label></div><div id="exp-39" class="explanation-box"></div></div>
+            <div class="question-block"><div class="question-text"><strong>40.</strong> When the reviewer says the book 'doesn't quite hit the mark', she is making the point that</div>
+            <div class="mc-option"><label><input type="radio" name="q40" value="A"> A. it overlooks the impact of events on ordinary people.</label><label><input type="radio" name="q40" value="B"> B. it lacks an analysis of prevailing views on monarchy.</label><label><input type="radio" name="q40" value="C"> C. it omits any references to the deceit practised by Charles II during his time in hiding.</label><label><input type="radio" name="q40" value="D"> D. it fails to address whether Charles II's experiences had a lasting influence on him.</label></div><div id="exp-40" class="explanation-box"></div></div>
+        </div>
+
+        <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS (Cambridge 17 Test 1 Passage 3)
+    const CORRECT = {
+        q27: "H", q28: "J", q29: "F", q30: "B", q31: "D",
+        q32: "NOT GIVEN", q33: "NO", q34: "NO", q35: "YES",
+        q36: "B", q37: "C", q38: "A", q39: "B", q40: "D"
+    };
+
+    let submitted = false;
+
+    function getSelectValue(id) {
+        const sel = document.getElementById(id);
+        return sel ? sel.value : "";
+    }
+
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function collectAnswers() {
+        return {
+            q27: getSelectValue("select27"),
+            q28: getSelectValue("select28"),
+            q29: getSelectValue("select29"),
+            q30: getSelectValue("select30"),
+            q31: getSelectValue("select31"),
+            q32: getRadioValue("q32"),
+            q33: getRadioValue("q33"),
+            q34: getRadioValue("q34"),
+            q35: getRadioValue("q35"),
+            q36: getRadioValue("q36"),
+            q37: getRadioValue("q37"),
+            q38: getRadioValue("q38"),
+            q39: getRadioValue("q39"),
+            q40: getRadioValue("q40")
+        };
+    }
+
+    function getExplanation(qNum, userAns, correctAns) {
+        const explanations = {
+            27: "Paragraph 1: Charles II 'did a deal with the Scots' → formed a 'strategic alliance' (H). Correct: H.",
+            28: "He 'sacrificed one of the very principles his father had died for' → father's religious conviction (J).",
+            29: "Battle of Worcester: Charles 'comprehensively defeated' → decisive victory for Parliamentarians (F).",
+            30: "'a huge sum offered for his capture' → large reward (B).",
+            31: "'seeking refuge in France' → relative safety of continental Europe (D).",
+            32: "Writer states Charles chose Pepys to ensure story was not forgotten; no mention of trustworthiness → NOT GIVEN.",
+            33: "Passage: 'the king related to him in great detail his personal recollections' → NO.",
+            34: "Charles told Pepys: 'After the battle ... I began to think of the best way' → after battle, not before → NO.",
+            35: "'One of the joys of Spencer's book ... use of Charles II's own narrative' → YES.",
+            36: "First paragraph outlines deal with Scots, battle, defeat, manhunt → circumstances leading to escape (B).",
+            37: "Third paragraph: 'how close the reader gets to the action ... delicious details' → brings events to life (C).",
+            38: "Fourth paragraph: Charles 'marked the lowest point in his life so enthusiastically' → celebrated a defeat (A).",
+            39: "Fifth paragraph: 'even-handed sympathy for both the fugitive king and the fierce republican regime' → unbiased approach (B).",
+            40: "Last paragraph: 'Would Charles II have been a different king ... this is the one area where the book doesn't quite hit the mark' → fails to address lasting influence (D)."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "" || !userAns) ? "(not answered)" : userAns;
+        return `<strong>${status}</strong><br>Your answer: ${userDisplay} | Correct: ${correctAns}<br><br>📖 ${explanations[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        // Summary 27-31
+        let summaryHtml = `<strong>📋 Summary answers (27–31)</strong><br>`;
+        for (let i=27; i<=31; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            const ok = (userAns === correct);
+            if (ok) totalScore++;
+            summaryHtml += `<p><strong>${i}.</strong> Your: ${userAns || 'blank'} → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+        }
+        summaryHtml += `<div class="word-detail"><strong>Answer key:</strong> 27=H, 28=J, 29=F, 30=B, 31=D</div>`;
+        const summaryExp = document.getElementById("exp-summary");
+        if (summaryExp) {
+            summaryExp.innerHTML = summaryHtml;
+            summaryExp.classList.add("show");
+        }
+
+        // YN 32-35 and MC 36-40
+        for (let i=32; i<=40; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+
+        // Disable all interactive elements
+        document.querySelectorAll('select, input[type="radio"], .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        // reset selects
+        for (let i=27; i<=31; i++) {
+            const sel = document.getElementById(`select${i}`);
+            if (sel) sel.value = "";
+        }
+        // reset radio groups
+        for (let i=32; i<=35; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        for (let i=36; i<=40; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        const summaryExp = document.getElementById("exp-summary");
+        if (summaryExp) summaryExp.classList.remove("show");
+        // enable all
+        document.querySelectorAll('select, input[type="radio"], .btn-submit').forEach(el => {
+            el.disabled = false;
+        });
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
